@@ -2,12 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Ticket;
 
 class TicketController extends Controller
 {
     public function index()
     {
-        return view('tickets.index');
+        $tickets = Ticket::orderBy('created_at')->orderBy('id')->get();
+
+        return view('tickets.index', ['tickets' => $tickets]);
+    }
+
+    public function show(Ticket $ticket)
+    {
+        return view('tickets.show', ['ticket' => $ticket]);
     }
 }
