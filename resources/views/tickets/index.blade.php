@@ -6,6 +6,14 @@
     <h1>Help queue</h1>
     <p>{{ $tickets->count() }} waiting</p>
 
+    <p>
+        Filter by topic:
+        <a href="{{ route('tickets.index') }}">All topics</a>
+        @foreach ($topics as $topic)
+            <a href="{{ route('tickets.index', ['topic' => $topic]) }}">{{ $topic }}</a>
+        @endforeach
+    </p>
+
     @forelse ($tickets as $ticket)
         <article class="ticket">
             <strong>{{ $loop->iteration }}. {{ $ticket->name }}</strong>

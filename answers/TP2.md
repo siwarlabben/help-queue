@@ -24,3 +24,13 @@ ests manuels
 - [ ] Le sujet `Cooking` est refusé
 - [x] Details ouvre un ticket ; `/tickets/999` répond 404
 - [x] La suppression demande confirmation et affiche `Ticket removed.`
+Questions de fin de TP/
+1. Pourquoi `/tickets/create` renvoyait-il 404 ?
+
+La route `/tickets/{ticket}` était déclarée avant `/tickets/create`. Laravel interprétait donc `create` comme l’identifiant d’un ticket inexistant et renvoyait 404.
+2. À quoi sert `@csrf` ?
+
+`@csrf` protège contre les attaques CSRF, qui tentent de faire envoyer une requête à l’application par un utilisateur depuis un autre site. Le sujet prévoit une erreur 419 sans le jeton ; dans mon essai, le formulaire a été accepté et aucun 419 ne s’est affiché.
+3. Pourquoi valider côté serveur ?
+
+Le formulaire du navigateur peut être modifié, et une requête peut être envoyée sans utiliser ce formulaire. La validation côté serveur vérifie donc que les valeurs reçues sont autorisées, par exemple que le sujet appartient à `Ticket::TOPICS`.
