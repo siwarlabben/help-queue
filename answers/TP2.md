@@ -14,3 +14,13 @@ DELETE    tickets/{ticket}    tickets.destroy
 
 Showing [5] routes
 Q8:Les deux listes contiennent les mêmes cinq routes. `Route::resource` génère automatiquement les routes, noms et méthodes selon les conventions de Laravel. Il fonctionne sans modifier le contrôleur parce que ses méthodes portent les noms attendus : `index`, `create`, `store`, `show` et `destroy`.
+ests manuels
+# TP2 — Tests manuels
+
+- [x] `php artisan migrate:fresh --seed` crée 8 tickets
+- [x] Le formulaire ajoute un ticket à la fin et affiche le message vert
+- [ ] Un formulaire vide affiche deux messages d’erreur
+- [ ] Un formulaire refusé conserve le nom saisi
+- [ ] Le sujet `Cooking` est refusé
+- [x] Details ouvre un ticket ; `/tickets/999` répond 404
+- [x] La suppression demande confirmation et affiche `Ticket removed.`
