@@ -3,11 +3,9 @@
 @section('title', $ticket->name)
 
 @section('content')
-    <p><a href="{{ url('/tickets') }}">&larr; Back to the queue</a></p>
-    <article class="ticket">
-        <h1>{{ $ticket->name }}</h1>
-        <p><strong>Topic:</strong> <span class="topic">{{ $ticket->topic }}</span></p>
-        <p><strong>Description:</strong> {{ $ticket->description ?: 'No description provided.' }}</p>
-        <p><strong>Created:</strong> {{ $ticket->created_at->diffForHumans() }}</p>
-    </article>
+    <h1>{{ $ticket->name }}</h1>
+    <p><span class="topic">{{ $ticket->topic }}</span> · {{ $ticket->status }}</p>
+    <p>{{ $ticket->description ?? 'No description.' }}</p>
+    <p>Asked {{ $ticket->created_at->diffForHumans() }}</p>
+    <p><a href="{{ route('tickets.index') }}">← Back to the queue</a></p>
 @endsection
