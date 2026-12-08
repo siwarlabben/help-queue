@@ -6,3 +6,11 @@ Q4: Sans @csrf, mon formulaire a quand même été accepté et aucun code 419 ne
 Q5:e nom reste dans le formulaire grâce à `old('name')` dans le champ du nom.
 Q6;Il faut valider côté serveur, car quelqu’un peut modifier le formulaire dans son navigateur ou envoyer une requête falsifiée. La règle `Rule::in(Ticket::TOPICS)` rejette un sujet qui n’est pas autorisé.
 Q7:Le formulaire contient deux champs cachés : _token, créé par @csrf, qui protège contre les requêtes falsifiées ; et _method, créé par @method('DELETE'), qui indique à Laravel de traiter le formulaire comme une requête DELETE. Les formulaires HTML n’envoient directement que GET ou POST.
+GET|HEAD  tickets             tickets.index
+POST      tickets             tickets.store
+GET|HEAD  tickets/create      tickets.create
+GET|HEAD  tickets/{ticket}    tickets.show
+DELETE    tickets/{ticket}    tickets.destroy
+
+Showing [5] routes
+Q8:Les deux listes contiennent les mêmes cinq routes. `Route::resource` génère automatiquement les routes, noms et méthodes selon les conventions de Laravel. Il fonctionne sans modifier le contrôleur parce que ses méthodes portent les noms attendus : `index`, `create`, `store`, `show` et `destroy`.
